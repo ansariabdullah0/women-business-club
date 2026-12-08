@@ -94,10 +94,7 @@ async function getPaymentSession() {
 
 // Verify mock payment configuration
 function isMockPaymentEnabled() {
-    return (
-        process.env.NODE_ENV !== "production" &&
-        process.env.ENABLE_MOCK_PAYMENTS === "true"
-    );
+    return process.env.ENABLE_MOCK_PAYMENTS === "true";
 }
 
 // Check whether coupon belongs to this member

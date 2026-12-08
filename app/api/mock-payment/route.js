@@ -79,10 +79,7 @@ async function getPaymentSession() {
 
 // Check mock payment availability
 function isMockPaymentEnabled() {
-    return (
-        process.env.NODE_ENV !== "production" &&
-        process.env.ENABLE_MOCK_PAYMENTS === "true"
-    );
+    return process.env.ENABLE_MOCK_PAYMENTS === "true";
 }
 
 // Check payment eligibility
