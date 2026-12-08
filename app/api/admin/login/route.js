@@ -58,13 +58,19 @@ export async function POST(request) {
             }
         );
 
+        let mongoHost = "unavailable";
+
+        try {
+            mongoHost = new URL(process.env.MONGODB_URI).host;
+        } catch { }
+
         console.log("WBC_ADMIN_LOGIN_DIAGNOSTIC", {
             databaseName: db.databaseName,
+            mongoHost,
             emailExists: Boolean(adminByEmail),
             role: adminByEmail?.role ?? null,
             status: adminByEmail?.status ?? null,
         });
-
         const admin = await admins.findOne({
             email,
             role: "admin",
