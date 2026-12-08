@@ -46,7 +46,26 @@ export async function POST(request) {
         );
 
         // 4. Find active admin
-        const admin = await db.collection("admins").findOne({
+        const admins = db.collection("admins");
+
+        const adminByEmail = await admins.findOne(
+            { email },
+            {
+                projection: {
+                    role: 1,
+                    status: 1,
+                },
+            }
+        );
+
+        console.log("WBC_ADMIN_LOGIN_DIAGNOSTIC", {
+            databaseName: db.databaseName,
+            emailExists: Boolean(adminByEmail),
+            role: adminByEmail?.role ?? null,
+            status: adminByEmail?.status ?? null,
+        });
+
+        const admin = await admins.findOne({
             email,
             role: "admin",
             status: "active",
