@@ -3,12 +3,12 @@ import { NextResponse } from "next/server";
 import { createHmac } from "crypto";
 import clientPromise from "@/lib/mongodb";
 import bcrypt from "bcryptjs";
+import { ObjectId } from "mongodb";
 
 export const runtime = "nodejs";
 
 export async function POST(request) {
     try {
-        // 1. Get email and password
         const data = await request.json();
 
         const email =
@@ -31,21 +31,18 @@ export async function POST(request) {
             );
         }
 
-        // 2. Check session secret
         const secret = process.env.SESSION_SECRET;
 
         if (!secret || secret.length < 32) {
             throw new Error("SESSION_SECRET is missing or invalid.");
         }
 
-        // 3. Connect MongoDB
         const client = await clientPromise;
 
         const db = client.db(
             process.env.DB_NAME || "women_business_club"
         );
 
-        // 4. Find active admin
         const admins = db.collection("admins");
 
         const adminByEmail = await admins.findOne(
@@ -64,13 +61,32 @@ export async function POST(request) {
             mongoHost = new URL(process.env.MONGODB_URI).host;
         } catch { }
 
+        const adminById = await admins.findOne(
+            {
+                _id: new ObjectId("6b014acacc30b915dbe3b92a"),
+            },
+            {
+                projection: {
+                    email: 1,
+                    role: 1,
+                    status: 1,
+                },
+            }
+        );
+
         console.log("WBC_ADMIN_LOGIN_DIAGNOSTIC", {
             databaseName: db.databaseName,
             mongoHost,
             emailExists: Boolean(adminByEmail),
             role: adminByEmail?.role ?? null,
             status: adminByEmail?.status ?? null,
+            idExists: Boolean(adminById),
+            idEmailMatchesLogin: adminById?.email === email,
+            idRole: adminById?.role ?? null,
+            idStatus: adminById?.status ?? null,
         });
+
+        // Find active admin
         const admin = await admins.findOne({
             email,
             role: "admin",
@@ -87,7 +103,7 @@ export async function POST(request) {
             );
         }
 
-        // 5. Verify password
+        // Verify password
         const passwordMatch = await bcrypt.compare(
             password,
             admin.password
@@ -103,23 +119,20 @@ export async function POST(request) {
             );
         }
 
-        // 6. Read current admin session version
         const sessionVersion =
             Number.isSafeInteger(admin.sessionVersion) &&
                 admin.sessionVersion >= 0
                 ? admin.sessionVersion
                 : 0;
 
-        // 7. Create admin session
         const sessionData = {
             memberId: admin._id.toString(),
             adminId: admin._id.toString(),
             role: "admin",
             sessionVersion,
-            exp: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60),
+            exp: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60,
         };
 
-        // 8. Generate session token
         const payload = Buffer.from(
             JSON.stringify(sessionData)
         ).toString("base64url");
@@ -130,13 +143,11 @@ export async function POST(request) {
 
         const sessionToken = `${payload}.${signature}`;
 
-        // 9. Create login response
         const response = NextResponse.json({
             success: true,
             message: "Admin login successful.",
         });
 
-        // 10. Set secure session cookie
         response.cookies.set("wbc_session", sessionToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
