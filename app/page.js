@@ -63,38 +63,23 @@ const benefits = [
   },
 ];
 
-const culturalEntrepreneurs = [
+// FOUR WOMEN BUSINESS CLUB COMMUNITY VIDEOS
+const communityVideos = [
   {
-    title: "Muslim Women Entrepreneurs",
-    subtitle: "Hijab-wearing businesswomen",
-    description:
-      "Recognising women building businesses while bringing their own experiences, ideas and perspectives to the community.",
-    image: "/images/indian-women/muslim-entrepreneur.jpg",
-    alt: "Indian woman entrepreneur wearing a hijab in a professional business setting",
+    video: "/videos/wbc-event-1.mp4",
+    alt: "Women entrepreneurs connecting and discussing business",
   },
   {
-    title: "Hindu Women Entrepreneurs",
-    subtitle: "Traditional Indian styling",
-    description:
-      "Celebrating women from Hindu communities who are building brands, leading teams and creating opportunities.",
-    image: "/images/indian-women/hindu-entrepreneur.jpg",
-    alt: "Indian woman entrepreneur in traditional Indian attire in a workplace",
+    video: "/videos/wbc-event-2.mp4",
+    alt: "Women entrepreneurs sharing ideas and experiences",
   },
   {
-    title: "Maharashtrian Entrepreneurs",
-    subtitle: "Maharashtrian cultural representation",
-    description:
-      "Showcasing the energy and enterprise of women entrepreneurs from Maharashtra and its diverse communities.",
-    image: "/images/indian-women/maharashtrian-entrepreneur.jpg",
-    alt: "Maharashtrian woman entrepreneur in traditional attire at work",
+    video: "/videos/wbc-event-3.mp4",
+    alt: "Women entrepreneurs networking at a community event",
   },
   {
-    title: "South Indian Entrepreneurs",
-    subtitle: "South Indian cultural representation",
-    description:
-      "Highlighting women whose businesses, creativity and leadership contribute to India's growing economy.",
-    image: "/images/indian-women/south-indian-entrepreneur.jpg",
-    alt: "South Indian woman entrepreneur in traditional attire in a professional setting",
+    video: "/videos/wbc-event-4.mp4",
+    alt: "Women entrepreneurs building business connections",
   },
 ];
 
@@ -128,13 +113,15 @@ const events = [
   },
 ];
 
+// BLOG POSTS
 const blogPosts = [
   {
     category: "Leadership",
     title: "Top Leadership Lessons for Women Entrepreneurs",
     description:
       "Explore practical ways to build confidence, lead teams and make informed business decisions.",
-    image: "/images/wbc/leadership.jpg",
+    image: "/images/indian-women/maharashtrian-entrepreneur.jpg",
+    alt: "Indian woman entrepreneur working on her business",
     href: "/resources",
   },
   {
@@ -142,7 +129,9 @@ const blogPosts = [
     title: "Build a Brand That Customers Remember",
     description:
       "Discover how a clear identity, consistent communication and customer trust help a business grow.",
-    image: "/images/wbc/brand-building.jpg",
+    image: "/images/indian-women/hindu-entrepreneur.jpg",
+    alt: "Indian woman entrepreneur building her business",
+    objectPosition: "center top",
     href: "/resources",
   },
   {
@@ -150,7 +139,9 @@ const blogPosts = [
     title: "Women-Led Businesses Making a Difference",
     description:
       "Celebrate the ideas, hard work and achievements of women entrepreneurs across India.",
-    image: "/images/wbc/india-made-proud.jpg",
+    image: "/images/indian-women/south-indian-entrepreneur.jpg",
+    alt: "South Indian woman entrepreneur in a professional setting",
+    objectPosition: "center 15%",
     href: "/success-stories",
   },
 ];
@@ -160,7 +151,7 @@ export default function Home() {
     <main className="min-h-screen overflow-x-clip bg-[#fffaf7] text-[#292326]">
       <Navbar />
 
-      {/* HERO SECTION - ORIGINAL VIDEO PRESERVED */}
+      {/* HERO SECTION */}
       <section className="relative">
         <div className="absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#f5dce7] opacity-60 blur-3xl" />
         <div className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-[#f7e8d8] opacity-60 blur-3xl" />
@@ -218,13 +209,13 @@ export default function Home() {
 
             <div className="relative overflow-hidden rounded-[2rem] bg-[#ead5df] p-3 shadow-2xl shadow-[#7c365d]/15">
               <video
-                src="/videos/hero-meeting.mp4"
+                src="/videos/wbc-event-1.mp4"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="metadata"
-                aria-label="Women entrepreneurs having a business meeting"
+                aria-label="Women entrepreneurs networking"
                 className="h-[420px] w-full rounded-[1.5rem] object-cover sm:h-[510px]"
               />
 
@@ -241,12 +232,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INTRODUCTION - ORIGINAL VIDEO PRESERVED */}
+      {/* INTRODUCTION */}
       <section id="about" className="bg-white py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-10">
           <div className="relative">
             <video
-              src="/videos/women-team.mp4"
+              src="/videos/wbc-event-3.mp4"
               autoPlay
               muted
               loop
@@ -332,49 +323,42 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CULTURAL REPRESENTATION - CLIENT REQUIREMENT */}
+      {/* WOMEN ENTREPRENEURS IN ACTION - FOUR VIDEOS */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a4517c]">
-              One Community, Many Cultures
+              One Community, Shared Ambitions
             </p>
             <h2 className="mt-4 text-4xl font-semibold text-[#49283b] sm:text-5xl">
-              Celebrating the Diversity of Indian Women Entrepreneurs
+              Women Entrepreneurs in Action
             </h2>
             <p className="mt-5 leading-7 text-[#76656d]">
-              Women from different cultural, religious and regional backgrounds
-              bring unique ideas, skills and experiences. Women Business Club
-              welcomes every entrepreneur and celebrates that diversity.
+              Real connections grow through conversations. Explore moments of
+              women entrepreneurs coming together, sharing ideas and building
+              meaningful business relationships.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {culturalEntrepreneurs.map((person) => (
-              <article
-                key={person.title}
-                className="group overflow-hidden rounded-3xl border border-[#f0dfe7] bg-[#fffafc] transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+          <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-7 lg:grid-cols-4">
+            {communityVideos.map((item) => (
+              <div
+                key={item.video}
+                className="overflow-hidden rounded-3xl border border-[#f0dfe7] bg-[#fffafc] shadow-sm"
               >
-                <div className="overflow-hidden bg-[#f3e4eb]">
-                  <img
-                    src={person.image}
-                    alt={person.alt}
-                    loading="lazy"
-                    className="h-[300px] w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#a4517c]">
-                    {person.subtitle}
-                  </p>
-                  <h3 className="mt-3 text-xl font-semibold text-[#542642]">
-                    {person.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-[#796a71]">
-                    {person.description}
-                  </p>
-                </div>
-              </article>
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={item.alt}
+                  className="h-[220px] w-full object-cover sm:h-[300px]"
+                >
+                  <source src={item.video} type="video/mp4" />
+                  Your browser does not support video playback.
+                </video>
+              </div>
             ))}
           </div>
         </div>
@@ -399,11 +383,10 @@ export default function Home() {
             {membershipPlans.map((plan) => (
               <article
                 key={plan.name}
-                className={`relative flex flex-col rounded-3xl border p-8 transition duration-300 hover:-translate-y-2 ${
-                  plan.popular
-                    ? "border-[#7c365d] bg-[#7c365d] text-white shadow-2xl shadow-[#7c365d]/20"
-                    : "border-[#eee1e7] bg-[#fffafc] text-[#49283b] hover:shadow-xl"
-                }`}
+                className={`relative flex flex-col rounded-3xl border p-8 transition duration-300 hover:-translate-y-2 ${plan.popular
+                  ? "border-[#7c365d] bg-[#7c365d] text-white shadow-2xl shadow-[#7c365d]/20"
+                  : "border-[#eee1e7] bg-[#fffafc] text-[#49283b] hover:shadow-xl"
+                  }`}
               >
                 {plan.popular && (
                   <span className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#e9c3d5] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#542642]">
@@ -412,10 +395,10 @@ export default function Home() {
                 )}
 
                 <h3 className="text-2xl font-semibold">{plan.name}</h3>
+
                 <p
-                  className={`mt-3 min-h-12 text-sm leading-6 ${
-                    plan.popular ? "text-white/75" : "text-[#84727b]"
-                  }`}
+                  className={`mt-3 min-h-12 text-sm leading-6 ${plan.popular ? "text-white/75" : "text-[#84727b]"
+                    }`}
                 >
                   {plan.description}
                 </p>
@@ -426,23 +409,22 @@ export default function Home() {
                     {plan.price}
                   </span>
                   <span
-                    className={`text-sm ${
-                      plan.popular ? "text-white/70" : "text-[#84727b]"
-                    }`}
+                    className={`text-sm ${plan.popular ? "text-white/70" : "text-[#84727b]"
+                      }`}
                   >
                     / year
                   </span>
                 </div>
 
                 <div
-                  className={`my-8 border-t ${
-                    plan.popular ? "border-white/20" : "border-[#eadde3]"
-                  }`}
+                  className={`my-8 border-t ${plan.popular ? "border-white/20" : "border-[#eadde3]"
+                    }`}
                 />
 
                 <p className="text-xs font-bold uppercase tracking-widest">
                   What's Included
                 </p>
+
                 <ul className="mt-5 flex-1 space-y-4">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-3 text-sm">
@@ -460,11 +442,10 @@ export default function Home() {
 
                 <Link
                   href="/register"
-                  className={`mt-9 block rounded-full px-6 py-4 text-center text-sm font-semibold transition ${
-                    plan.popular
-                      ? "bg-white text-[#713653] hover:bg-[#f8eaf0]"
-                      : "bg-[#7c365d] text-white hover:bg-[#602746]"
-                  }`}
+                  className={`mt-9 block rounded-full px-6 py-4 text-center text-sm font-semibold transition ${plan.popular
+                    ? "bg-white text-[#713653] hover:bg-[#f8eaf0]"
+                    : "bg-[#7c365d] text-white hover:bg-[#602746]"
+                    }`}
                 >
                   Choose {plan.name} →
                 </Link>
@@ -574,7 +555,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMMUNITY VIDEO SECTION - ORIGINAL VIDEO PRESERVED */}
+      {/* COMMUNITY VIDEO SECTION */}
       <section className="bg-[#f8eaf0] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-10">
           <div>
@@ -599,7 +580,7 @@ export default function Home() {
 
           <div className="relative overflow-hidden rounded-3xl bg-[#ead5df] shadow-xl">
             <video
-              src="/videos/collaboration.mp4"
+              src="/videos/wbc-event-2.mp4"
               autoPlay
               muted
               loop
@@ -612,7 +593,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* INDIA MADE PROUD */}
+      {/* INDIA MADE PROUD - VIDEO 1 */}
       <section className="bg-[#542642] py-20 text-white sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-10">
           <div>
@@ -637,27 +618,36 @@ export default function Home() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] border border-white/20">
-            <img
-              src="/images/indian-women/maharashtrian-entrepreneur.jpg"
-              alt="Indian woman entrepreneur representing a homegrown business"
-              loading="lazy"
+            <video
+              src="/videos/wbc-event-1.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Women entrepreneurs sharing their businesses"
               className="h-[380px] w-full object-cover sm:h-[450px]"
             />
           </div>
         </div>
       </section>
 
-      {/* POST OF THE DAY */}
+      {/* POST OF THE DAY - VIDEO 2 */}
       <section className="bg-[#fbf3f6] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-10">
           <div className="overflow-hidden rounded-[2rem]">
-            <img
-              src="/images/indian-women/south-indian-entrepreneur.jpg"
-              alt="Indian woman entrepreneur"
-              loading="lazy"
+            <video
+              src="/videos/wbc-event-2.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Women entrepreneurs talking about business"
               className="h-[360px] w-full object-cover sm:h-[440px]"
             />
           </div>
+
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a4517c]">
               A Little Inspiration Every Day
@@ -683,7 +673,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BLOG AND RESOURCES - ORIGINAL WORKSHOP VIDEO PRESERVED */}
+      {/* BLOG AND RESOURCES */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -707,13 +697,27 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* BLOG CARDS WITH IMAGES */}
           <div className="mt-12 grid gap-7 md:grid-cols-3">
-            {blogPosts.map((post, index) => (
+            {blogPosts.map((post) => (
               <article
                 key={post.title}
-                className="overflow-hidden rounded-3xl border border-[#f0dfe7] bg-[#fffafc] transition hover:-translate-y-1 hover:shadow-xl"
+                className="group overflow-hidden rounded-3xl border border-[#f0dfe7] bg-[#fffafc] transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="h-2 bg-[#7c365d]" />
+
+                <div className="overflow-hidden bg-[#f3e4eb]">
+                  <img
+                    src={post.image}
+                    alt={post.alt}
+                    loading="lazy"
+                    style={{
+                      objectPosition: post.objectPosition || "center",
+                    }}
+                    className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+
                 <div className="p-7">
                   <p className="text-xs font-bold uppercase tracking-widest text-[#a4517c]">
                     {post.category}
@@ -736,13 +740,19 @@ export default function Home() {
           </div>
 
           <div className="mt-12 grid gap-7 md:grid-cols-2">
+            {/* COMMUNITY GALLERY - VIDEO 3 */}
             <div className="overflow-hidden rounded-3xl bg-[#542642] text-white">
-              <img
-                src="/images/indian-women/muslim-entrepreneur.jpg"
-                alt="Woman entrepreneur at work"
-                loading="lazy"
+              <video
+                src="/videos/wbc-event-3.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Women entrepreneurs connecting at a community event"
                 className="h-56 w-full object-cover"
               />
+
               <div className="p-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#e8bfd2]">
                   Moments That Matter
@@ -774,6 +784,7 @@ export default function Home() {
                 aria-label="Business learning and workshop"
                 className="h-56 w-full object-cover"
               />
+
               <div className="p-8">
                 <p className="text-xs font-bold uppercase tracking-widest text-[#a4517c]">
                   Knowledge & Growth

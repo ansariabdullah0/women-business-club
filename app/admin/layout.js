@@ -27,6 +27,11 @@ const menuItems = [
         icon: "calendar",
     },
     {
+        name: "Add Event Photos",
+        href: "/admin/event-gallery",
+        icon: "images",
+    },
+    {
         name: "Business Listings",
         href: "/admin/businesses",
         icon: "building",
@@ -76,6 +81,15 @@ function MenuIcon({ name }) {
             </>
         ),
 
+        images: (
+            <>
+                <rect x="3" y="3" width="15" height="15" rx="2" />
+                <circle cx="8" cy="8" r="1.5" />
+                <path d="m4 15 4-4 3 3 2-2 4 4" />
+                <path d="M18 8h3v13H8v-3" />
+            </>
+        ),
+
         building: (
             <>
                 <rect x="4" y="3" width="16" height="18" rx="1" />
@@ -119,7 +133,6 @@ function MenuIcon({ name }) {
 export default function AdminLayout({ children }) {
     const pathname = usePathname();
 
-    // Authentication pages should not show Admin Dashboard sidebar.
     const authPages = [
         "/admin/login",
         "/admin/forgot-password",
@@ -163,7 +176,12 @@ export default function AdminLayout({ children }) {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-[#654354] transition-all duration-200 hover:translate-x-1 hover:bg-[#f8edf2] hover:text-[#8b4565] md:w-full"
+                                className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 hover:translate-x-1 hover:bg-[#f8edf2] hover:text-[#8b4565] md:w-full ${pathname === item.href ||
+                                    (item.href !== "/admin" &&
+                                        pathname.startsWith(`${item.href}/`))
+                                    ? "bg-[#f8edf2] text-[#8b4565]"
+                                    : "text-[#654354]"
+                                    }`}
                             >
                                 <MenuIcon name={item.icon} />
                                 <span>{item.name}</span>

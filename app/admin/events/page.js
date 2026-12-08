@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -381,6 +381,7 @@ export default function AdminEventsPage() {
         }
     };
 
+    // OPEN ADD EVENT FORM
     const openAddForm = () => {
         setEditingId(null);
         setForm(emptyForm);
@@ -388,9 +389,13 @@ export default function AdminEventsPage() {
         setMessage("");
     };
 
+    // OPEN EDIT EVENT FORM
     const openEditForm = (event) => {
         if (event.status === "Cancelled") {
-            showFeedback("Cancelled events cannot be edited.", "error");
+            showFeedback(
+                "Cancelled events cannot be edited.",
+                "error"
+            );
             return;
         }
 
@@ -412,6 +417,7 @@ export default function AdminEventsPage() {
         setMessage("");
     };
 
+    // CLOSE EVENT FORM
     const closeForm = () => {
         if (isSaving) return;
 
@@ -423,7 +429,10 @@ export default function AdminEventsPage() {
     // CANCEL ENTIRE EVENT
     const openCancelEventModal = (event) => {
         if (event.status === "Cancelled") {
-            showFeedback("This event is already cancelled.", "error");
+            showFeedback(
+                "This event is already cancelled.",
+                "error"
+            );
             return;
         }
 
@@ -480,7 +489,9 @@ export default function AdminEventsPage() {
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                throw new Error(data.message || "Unable to cancel event.");
+                throw new Error(
+                    data.message || "Unable to cancel event."
+                );
             }
 
             setCancelTarget(null);
@@ -493,7 +504,11 @@ export default function AdminEventsPage() {
             );
         } catch (error) {
             console.error("Event cancellation error:", error);
-            showFeedback(error.message || "Unable to cancel event.", "error");
+
+            showFeedback(
+                error.message || "Unable to cancel event.",
+                "error"
+            );
         } finally {
             setActionId("");
         }
@@ -1198,11 +1213,10 @@ export default function AdminEventsPage() {
             {/* MESSAGES */}
             {message && (
                 <div
-                    className={`rounded-lg p-3 text-sm font-medium ${
-                        messageType === "error"
-                            ? "bg-red-50 text-red-700"
-                            : "bg-green-50 text-green-700"
-                    }`}
+                    className={`rounded-lg p-3 text-sm font-medium ${messageType === "error"
+                        ? "bg-red-50 text-red-700"
+                        : "bg-green-50 text-green-700"
+                        }`}
                 >
                     {message}
                 </div>
@@ -1566,13 +1580,12 @@ export default function AdminEventsPage() {
                                             </span>
 
                                             <span
-                                                className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${
-                                                    ticketGenerated
-                                                        ? registration.status === "Cancelled"
-                                                            ? "bg-red-100 text-red-700"
-                                                            : "bg-green-100 text-green-700"
-                                                        : "bg-gray-100 text-gray-600"
-                                                }`}
+                                                className={`w-fit rounded-full px-3 py-1 text-xs font-semibold ${ticketGenerated
+                                                    ? registration.status === "Cancelled"
+                                                        ? "bg-red-100 text-red-700"
+                                                        : "bg-green-100 text-green-700"
+                                                    : "bg-gray-100 text-gray-600"
+                                                    }`}
                                             >
                                                 {ticketGenerated
                                                     ? registration.status === "Cancelled"
@@ -1767,7 +1780,7 @@ export default function AdminEventsPage() {
                                                 Cancelled on:{" "}
                                                 {formatDateTime(
                                                     registration.cancelledAt ||
-                                                        registration.eventCancelledAt
+                                                    registration.eventCancelledAt
                                                 )}
                                             </p>
                                         </div>
@@ -2024,7 +2037,7 @@ export default function AdminEventsPage() {
                                                                         Joined:{" "}
                                                                         {formatDateTime(
                                                                             entry.joinedAt ||
-                                                                                entry.createdAt
+                                                                            entry.createdAt
                                                                         )}
                                                                     </p>
                                                                 </div>

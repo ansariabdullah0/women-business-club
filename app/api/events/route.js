@@ -8,6 +8,7 @@ import { getAuthenticatedSession } from "@/lib/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// GET CURRENT DATE IN INDIA
 function getTodayInIndia() {
     const parts = new Intl.DateTimeFormat("en", {
         timeZone: "Asia/Kolkata",
@@ -23,6 +24,7 @@ function getTodayInIndia() {
     return `${year}-${month}-${day}`;
 }
 
+// FORMAT PUBLIC EVENT DATA
 function serializeEvent(event) {
     const registeredSeats = Number(
         event.registeredSeats ?? event.registrations ?? 0
@@ -46,8 +48,24 @@ function serializeEvent(event) {
     };
 }
 
+// CLEAN USER INPUT
 function cleanText(value, maxLength = 5000) {
     return String(value || "").trim().slice(0, maxLength);
+}
+
+// NORMALIZE PHONE NUMBER
+function normalizePhone(value) {
+    return String(value || "").replace(/\D/g, "");
+}
+
+// NORMALIZE PRIVACY SETTINGS
+function normalizePrivacy(privacy = {}) {
+    return {
+        showPhone: privacy.showPhone === true,
+        showEmail: privacy.showEmail === true,
+        showBusiness: privacy.showBusiness !== false,
+        showCity: privacy.showCity === true,
+    };
 }
 
 // GET: FETCH APPROVED UPCOMING EVENTS
@@ -104,15 +122,17 @@ export async function POST(request) {
         let phone = cleanText(body.phone, 20);
 
         let memberId = null;
+        let city = "";
 
         // BUSINESS DETAILS
-        // Member details will be loaded from the database.
-        // Non-Member details will come from the registration form.
         let businessName = "";
         let businessCategory = "";
         let businessDescription = "";
         let website = "";
         let instagram = "";
+
+        // PUBLIC PROFILE PRIVACY
+        let privacy = normalizePrivacy();
 
         // VALIDATE EVENT ID
         if (!ObjectId.isValid(eventId)) {
@@ -136,7 +156,7 @@ export async function POST(request) {
             );
         }
 
-        // VERIFY MEMBER ACCOUNT FROM SERVER SESSION
+        // MEMBER: VERIFY ACCOUNT USING SERVER SESSION
         if (attendeeType === "Member") {
             const session = await getAuthenticatedSession();
 
@@ -212,12 +232,12 @@ export async function POST(request) {
                 );
             }
 
-            // VERIFIED MEMBER ACCOUNT DETAILS
+            // VERIFIED MEMBER DETAILS
             fullName = cleanText(member.fullName, 100);
             email = cleanText(member.email, 254).toLowerCase();
             phone = cleanText(member.mobile, 20);
 
-            // MEMBER BUSINESS DETAILS FROM DATABASE
+            // MEMBER BUSINESS DETAILS FROM PROFILE
             businessName = cleanText(member.businessName, 150);
 
             businessCategory = cleanText(
@@ -226,42 +246,49 @@ export async function POST(request) {
             );
 
             businessDescription = cleanText(
-                member.businessDescription || member.description,
+                member.businessDescription ||
+                member.about ||
+                member.description,
                 3000
             );
 
             website = cleanText(member.website, 300);
+
             instagram = cleanText(
                 member.instagram || member.instagramHandle,
                 150
             );
+
+            city = cleanText(member.city, 100);
+
+            // RESPECT MEMBER PROFILE PRIVACY SETTINGS
+            privacy = normalizePrivacy(member.privacy || {});
         }
 
-        // NON-MEMBER BUSINESS DETAILS FROM REGISTRATION FORM
+        // NON-MEMBER DETAILS FROM REGISTRATION FORM
         if (attendeeType === "Non-Member") {
             businessName = cleanText(body.businessName, 150);
             businessCategory = cleanText(body.businessCategory, 150);
+
             businessDescription = cleanText(
                 body.businessDescription,
                 3000
             );
+
             website = cleanText(body.website, 300);
             instagram = cleanText(body.instagram, 150);
 
-            if (!businessName || !businessCategory || !businessDescription) {
-                return NextResponse.json(
-                    {
-                        success: false,
-                        message:
-                            "Please provide your business name, category and description.",
-                    },
-                    { status: 400 }
-                );
-            }
+            // CONTACT INFORMATION PRIVATE BY DEFAULT
+            privacy = normalizePrivacy({
+                showPhone: false,
+                showEmail: false,
+                showBusiness: true,
+                showCity: false,
+            });
         }
 
-        // VALIDATE ATTENDEE DETAILS
-        if (!fullName || fullName.length > 100) {
+        // VALIDATE ATTENDEE NAME
+        if (!fullName) {
             return NextResponse.json(
                 {
                     success: false,
@@ -271,6 +298,7 @@ export async function POST(request) {
             );
         }
 
+        // VALIDATE EMAIL
         if (
             !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
             email.length > 254
@@ -284,6 +312,7 @@ export async function POST(request) {
             );
         }
 
+        // VALIDATE MOBILE NUMBER
         if (!/^[0-9]{10}$/.test(phone)) {
             return NextResponse.json(
                 {
@@ -294,6 +323,10 @@ export async function POST(request) {
             );
         }
 
+        // NORMALIZED PHONE FOR DUPLICATE CHECK
+        const normalizedPhone = normalizePhone(phone);
+
+        // CONNECT DATABASE IF NOT ALREADY CONNECTED
         if (!db) {
             const client = await clientPromise;
 
@@ -353,7 +386,7 @@ export async function POST(request) {
             );
         }
 
-        // VALIDATE SEATS
+        // VALIDATE SEAT CAPACITY
         const totalSeats = Number(event.totalSeats);
 
         if (
@@ -379,8 +412,8 @@ export async function POST(request) {
 
         const ticketPrice =
             rawPrice === undefined ||
-            rawPrice === null ||
-            rawPrice === ""
+                rawPrice === null ||
+                rawPrice === ""
                 ? null
                 : Number(rawPrice);
 
@@ -401,6 +434,7 @@ export async function POST(request) {
 
         // DATABASE INDEXES
 
+        // Existing unique email protection
         await registrations.createIndex(
             {
                 eventId: 1,
@@ -414,6 +448,19 @@ export async function POST(request) {
             }
         );
 
+        // Phone lookup index
+        await registrations.createIndex({
+            eventId: 1,
+            normalizedPhone: 1,
+        });
+
+        // Member account lookup index
+        await registrations.createIndex({
+            eventId: 1,
+            memberId: 1,
+        });
+
+        // REGISTRATION NUMBER INDEX
         await registrations.createIndex(
             {
                 eventId: 1,
@@ -427,6 +474,7 @@ export async function POST(request) {
             }
         );
 
+        // REGISTRATION ID INDEX
         await registrations.createIndex(
             {
                 registrationId: 1,
@@ -439,6 +487,7 @@ export async function POST(request) {
             }
         );
 
+        // TICKET NUMBER INDEX
         await registrations.createIndex(
             {
                 ticketNumber: 1,
@@ -451,6 +500,7 @@ export async function POST(request) {
             }
         );
 
+        // TICKET ID INDEX
         await registrations.createIndex(
             {
                 ticketId: 1,
@@ -463,7 +513,21 @@ export async function POST(request) {
             }
         );
 
-        // PREVENT DUPLICATE BOOKING
+        // UNIQUE PUBLIC BUSINESS PROFILE ID
+        await registrations.createIndex(
+            {
+                businessProfileId: 1,
+            },
+            {
+                unique: true,
+                partialFilterExpression: {
+                    businessProfileId: { $type: "string" },
+                },
+            }
+        );
+
+        // EVENT REGISTRATION FILTER
+        // Supports both ObjectId and older string event IDs.
         const eventRegistrationFilter = {
             $or: [
                 { eventId: eventObjectId },
@@ -471,17 +535,42 @@ export async function POST(request) {
             ],
         };
 
+        // DUPLICATE CHECK
+
+        let duplicateIdentityFilter;
+
+        if (attendeeType === "Member") {
+            // MEMBER:
+            // Check authenticated member ID and account email.
+            duplicateIdentityFilter = {
+                $or: [
+                    { memberId },
+                    { memberId: memberId.toString() },
+                    { normalizedEmail: email },
+                    { email },
+                ],
+            };
+        } else {
+            // NON-MEMBER:
+            // Matching email OR matching mobile is enough.
+            duplicateIdentityFilter = {
+                $or: [
+                    { normalizedEmail: email },
+                    { email },
+                    { normalizedPhone },
+                    { phone },
+                ],
+            };
+        }
+
         const existingRegistration = await registrations.findOne({
             $and: [
                 eventRegistrationFilter,
+                duplicateIdentityFilter,
                 {
-                    $or: [
-                        { normalizedEmail: email },
-                        { email },
-                    ],
-                },
-                {
-                    status: { $ne: "Cancelled" },
+                    status: {
+                        $nin: ["Cancelled", "cancelled"],
+                    },
                 },
             ],
         });
@@ -494,6 +583,24 @@ export async function POST(request) {
                         "You have already registered for this event.",
                 },
                 { status: 409 }
+            );
+        }
+
+        // VALIDATE BUSINESS DETAILS AFTER DUPLICATE CHECK
+        if (
+            !businessName ||
+            !businessCategory ||
+            !businessDescription
+        ) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message:
+                        attendeeType === "Member"
+                            ? "Please complete your business name, category and About section in your member profile before registering."
+                            : "Please enter your business name, category and business description.",
+                },
+                { status: 400 }
             );
         }
 
@@ -526,6 +633,7 @@ export async function POST(request) {
             Number(event.ticketSequence || 0)
         );
 
+        // CURRENT REGISTERED SEATS
         const currentSeatsExpression = {
             $ifNull: [
                 "$registeredSeats",
@@ -535,12 +643,12 @@ export async function POST(request) {
             ],
         };
 
+        // ATOMIC EVENT FILTER
         const eventFilter = {
             _id: eventObjectId,
             status: "Upcoming",
             date: { $gte: today },
             totalSeats: { $gte: 1 },
-
             $expr: {
                 $lt: [
                     currentSeatsExpression,
@@ -569,14 +677,12 @@ export async function POST(request) {
                                 1,
                             ],
                         },
-
                         registrations: {
                             $add: [
                                 currentSeatsExpression,
                                 1,
                             ],
                         },
-
                         ticketSequence: {
                             $add: [
                                 {
@@ -593,7 +699,6 @@ export async function POST(request) {
                                 1,
                             ],
                         },
-
                         updatedAt: now,
                     },
                 },
@@ -640,17 +745,24 @@ export async function POST(request) {
         const ticketId =
             `WBC-${randomBytes(32).toString("hex").toUpperCase()}`;
 
+        // UNIQUE PUBLIC BUSINESS PROFILE TOKEN
+        const businessProfileId =
+            randomBytes(24).toString("hex");
+
+        const businessProfilePath =
+            `/business/profile/${businessProfileId}`;
+
         const ticketVerificationPath =
             `/events/verify/${ticketId}`;
 
         // PAYMENT STATUS
+        // Demo payment behaviour is intentionally preserved.
         const isFreeTicket = ticketPrice === 0;
 
         const paymentStatus = isFreeTicket
             ? "Not Required"
             : "Paid";
 
-        // DEMO PAYMENT ONLY - NOT A REAL GATEWAY CONFIRMATION
         const paymentDetails = isFreeTicket
             ? {}
             : {
@@ -681,6 +793,7 @@ export async function POST(request) {
             email,
             normalizedEmail: email,
             phone,
+            normalizedPhone,
 
             attendeeType,
             ticketPrice,
@@ -691,11 +804,18 @@ export async function POST(request) {
             businessDescription,
             website,
             instagram,
+            city,
+
+            // PRIVACY SETTINGS FOR PUBLIC PROFILE
+            privacy,
+
+            // UNIQUE PUBLIC BUSINESS PROFILE
+            businessProfileId,
+            businessProfilePath,
 
             // UNIQUE REGISTRATION ID
             registrationId,
 
-            // EVENT-WISE SERIAL NUMBER
             registrationNumber,
             registrationNumberLabel,
 
@@ -764,6 +884,7 @@ export async function POST(request) {
                         },
                     }
                 );
+
             } catch (waitlistError) {
                 console.error(
                     "Waiting list status update error:",
@@ -786,11 +907,9 @@ export async function POST(request) {
         return NextResponse.json(
             {
                 success: true,
-
                 message: isFreeTicket
                     ? "Your free event registration is confirmed. Your Entry Ticket and Marketing Toolkit are ready."
                     : "Demo payment successful. Your registration is confirmed and your Entry Ticket and Marketing Toolkit are ready. This is not a real payment transaction.",
-
                 registration: responseRegistration,
             },
             { status: 201 }
@@ -832,7 +951,6 @@ export async function POST(request) {
                                         0,
                                     ],
                                 },
-
                                 registrations: {
                                     $max: [
                                         {
@@ -844,12 +962,12 @@ export async function POST(request) {
                                         0,
                                     ],
                                 },
-
                                 updatedAt: new Date(),
                             },
                         },
                     ]
                 );
+
             } catch (rollbackError) {
                 console.error(
                     "Event seat rollback error:",

@@ -2252,7 +2252,7 @@ export async function PATCH(request) {
 
                     registrationUpdate.refundStatus =
                         getRegistrationAmount(originalRegistration) > 0 &&
-                        isPaymentReceived(originalRegistration)
+                            isPaymentReceived(originalRegistration)
                             ? "Pending Gateway Processing"
                             : "Not Applicable / Payment Not Verified";
                 }

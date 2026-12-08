@@ -45,8 +45,18 @@ export default function LoginPage() {
                 return;
             }
 
-            // Login successful: redirect to Dashboard
-            router.replace("/dashboard");
+            // Event registration se login aaya hai to Events page.
+            // Normal login hai to Dashboard.
+            const redirectTo = new URLSearchParams(
+                window.location.search
+            ).get("redirect");
+
+            const destination =
+                redirectTo === "/events"
+                    ? "/events"
+                    : "/dashboard";
+
+            router.replace(destination);
             router.refresh();
 
         } catch (error) {

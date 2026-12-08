@@ -23,12 +23,12 @@ const communityImages = [
     },
     {
         image: "/images/indian-women/maharashtrian-entrepreneur.jpg",
-        alt: "Woman in Maharashtrian traditional styling",
+        alt: "Woman entrepreneur in Maharashtrian traditional styling",
         label: "Regional Diversity",
     },
     {
         image: "/images/indian-women/south-indian-entrepreneur.jpg",
-        alt: "Woman in South Indian traditional styling",
+        alt: "Woman entrepreneur in South Indian traditional styling",
         label: "Entrepreneurship",
     },
 ];
@@ -55,7 +55,6 @@ export default function SuccessStoriesPage() {
             <Navbar />
 
             <main className="min-h-screen overflow-hidden bg-[#fffaf7] text-[#382331]">
-
                 {/* HERO SECTION */}
                 <section className="relative overflow-hidden bg-[#542642] px-6 py-20 text-white md:py-28">
                     <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full border border-white/10" />
@@ -76,8 +75,8 @@ export default function SuccessStoriesPage() {
 
                             <p className="max-w-xl leading-8 text-white/75 md:text-lg">
                                 Every business has a journey. Discover the experiences,
-                                achievements and determination of women entrepreneurs
-                                building their dreams and supporting one another.
+                                achievements and determination of women entrepreneurs building
+                                their dreams and supporting one another.
                             </p>
                         </div>
                     </div>
@@ -86,7 +85,6 @@ export default function SuccessStoriesPage() {
                 {/* INTRODUCTION */}
                 <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
                     <div className="grid items-center gap-12 lg:grid-cols-2">
-
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#a4517c]">
                                 Every Journey Matters
@@ -97,16 +95,15 @@ export default function SuccessStoriesPage() {
                             </h2>
 
                             <p className="mt-6 leading-8 text-[#78636e]">
-                                Behind every business is a journey filled with ideas,
-                                effort, learning and determination. These stories recognise
-                                the women who turn their ambitions into meaningful work.
+                                Behind every business is a journey filled with ideas, effort,
+                                learning and determination. These stories recognise the women
+                                who turn their ambitions into meaningful work.
                             </p>
 
                             <p className="mt-5 leading-8 text-[#78636e]">
                                 Women Business Club aims to provide a platform where
                                 entrepreneurs can share their experiences, celebrate
-                                achievements and inspire other women to take their next
-                                step.
+                                achievements and inspire other women to take their next step.
                             </p>
 
                             <p className="mt-7 font-serif text-2xl italic text-[#7c365d]">
@@ -137,21 +134,34 @@ export default function SuccessStoriesPage() {
                                 </div>
                             ))}
                         </div>
-
                     </div>
 
                     <p className="mt-8 text-center text-xs leading-6 text-[#93828a]">
-                        These photographs are illustrative visuals representing
-                        community diversity. They are not photographs of the individual
-                        members whose stories appear below.
+                        These photographs are illustrative visuals representing community
+                        diversity. They are not photographs of the individual members
+                        whose stories appear below.
                     </p>
+                </section>
+
+                {/* SAMPLE CONTENT NOTICE */}
+                <section className="mx-auto max-w-7xl px-6 pb-4 lg:px-10">
+                    <div className="rounded-2xl border border-[#ead5df] bg-white px-6 py-5">
+                        <p className="text-sm font-semibold text-[#542642]">
+                            Website preview content
+                        </p>
+                        <p className="mt-2 text-sm leading-7 text-[#78636e]">
+                            The stories and testimonials currently displayed are sample
+                            development entries. Before the website goes live, replace them
+                            with verified member experiences, approved business details and
+                            content shared with the individuals&apos; permission.
+                        </p>
+                    </div>
                 </section>
 
                 {/* FEATURED SUCCESS STORY */}
                 {featuredStory && (
                     <section className="bg-[#f8eaf0] px-6 py-20 md:py-24">
                         <div className="mx-auto max-w-7xl">
-
                             <div className="mb-10">
                                 <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#a4517c]">
                                     Featured Entrepreneur
@@ -164,7 +174,6 @@ export default function SuccessStoriesPage() {
 
                             <article className="overflow-hidden rounded-[2rem] border border-[#ead5df] bg-white shadow-lg">
                                 <div className="grid md:grid-cols-2">
-
                                     <div className="flex flex-col justify-center p-8 md:p-14">
                                         <span className="text-xs font-bold uppercase tracking-widest text-[#a36b32]">
                                             Featured Journey
@@ -178,15 +187,17 @@ export default function SuccessStoriesPage() {
                                             {featuredStory.story}
                                         </p>
 
-                                        <div className="mt-8 rounded-2xl bg-[#f8eaf0] p-6">
-                                            <p className="text-xs font-bold uppercase tracking-wider text-[#a4517c]">
-                                                Achievement
-                                            </p>
+                                        {featuredStory.result && (
+                                            <div className="mt-8 rounded-2xl bg-[#f8eaf0] p-6">
+                                                <p className="text-xs font-bold uppercase tracking-wider text-[#a4517c]">
+                                                    Achievement
+                                                </p>
 
-                                            <p className="mt-3 text-xl font-semibold text-[#542642]">
-                                                {featuredStory.result}
-                                            </p>
-                                        </div>
+                                                <p className="mt-3 text-xl font-semibold text-[#542642]">
+                                                    {featuredStory.result}
+                                                </p>
+                                            </div>
+                                        )}
 
                                         <div className="mt-7">
                                             <p className="text-lg font-bold text-[#542642]">
@@ -197,6 +208,13 @@ export default function SuccessStoriesPage() {
                                                 {featuredStory.business}
                                             </p>
                                         </div>
+
+                                        <Link
+                                            href={`/success-stories/${featuredStory.id}`}
+                                            className="mt-8 inline-flex w-fit rounded-full bg-[#7c365d] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[#602746]"
+                                        >
+                                            Read Full Story →
+                                        </Link>
                                     </div>
 
                                     <div className="flex min-h-[350px] items-center justify-center bg-gradient-to-br from-[#7c365d] to-[#542642] p-10">
@@ -214,7 +232,6 @@ export default function SuccessStoriesPage() {
                                             </p>
                                         </div>
                                     </div>
-
                                 </div>
                             </article>
                         </div>
@@ -223,7 +240,6 @@ export default function SuccessStoriesPage() {
 
                 {/* ALL PUBLISHED STORIES */}
                 <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
-
                     <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#a4517c]">
@@ -235,8 +251,8 @@ export default function SuccessStoriesPage() {
                             </h2>
 
                             <p className="mt-4 leading-7 text-[#78636e]">
-                                Meet the women behind these businesses and discover
-                                their entrepreneurial experiences.
+                                Meet the women behind these businesses and discover their
+                                entrepreneurial experiences.
                             </p>
                         </div>
 
@@ -250,7 +266,7 @@ export default function SuccessStoriesPage() {
                             {otherStories.map((story) => (
                                 <article
                                     key={story.id}
-                                    className="rounded-3xl border border-[#f0dfe5] bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+                                    className="flex flex-col rounded-3xl border border-[#f0dfe5] bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
                                 >
                                     <div className="flex items-center gap-4">
                                         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#f3e6eb] text-xl font-bold text-[#542642]">
@@ -272,29 +288,36 @@ export default function SuccessStoriesPage() {
                                         {story.title}
                                     </h3>
 
-                                    <p className="mt-4 text-sm leading-7 text-[#78636e]">
+                                    <p className="mt-4 flex-1 text-sm leading-7 text-[#78636e]">
                                         {story.story}
                                     </p>
 
-                                    <div className="mt-6 rounded-2xl bg-[#fff6fa] p-5">
-                                        <p className="text-xs font-bold uppercase tracking-wider text-[#a4517c]">
-                                            Achievement
-                                        </p>
+                                    {story.result && (
+                                        <div className="mt-6 rounded-2xl bg-[#fff6fa] p-5">
+                                            <p className="text-xs font-bold uppercase tracking-wider text-[#a4517c]">
+                                                Achievement
+                                            </p>
 
-                                        <p className="mt-2 font-semibold leading-6 text-[#542642]">
-                                            {story.result}
-                                        </p>
-                                    </div>
+                                            <p className="mt-2 font-semibold leading-6 text-[#542642]">
+                                                {story.result}
+                                            </p>
+                                        </div>
+                                    )}
 
                                     <div className="mt-5 border-t border-[#f0e3e8] pt-5">
-                                        <p className="font-bold text-[#542642]">
-                                            {story.name}
-                                        </p>
+                                        <p className="font-bold text-[#542642]">{story.name}</p>
 
                                         <p className="mt-1 text-sm text-[#78636e]">
                                             {story.business}
                                         </p>
                                     </div>
+
+                                    <Link
+                                        href={`/success-stories/${story.id}`}
+                                        className="mt-6 inline-flex w-fit items-center font-semibold text-[#7c365d] hover:underline"
+                                    >
+                                        Read Full Story →
+                                    </Link>
                                 </article>
                             ))}
                         </div>
@@ -305,18 +328,16 @@ export default function SuccessStoriesPage() {
                             </h3>
 
                             <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-[#78636e]">
-                                New entrepreneur journeys and achievements will appear
-                                here when they are published by the community.
+                                New entrepreneur journeys and achievements will appear here
+                                when they are published by the community.
                             </p>
                         </div>
                     )}
-
                 </section>
 
                 {/* MEMBER TESTIMONIALS */}
                 <section className="bg-[#f8eaf0] px-6 py-20 md:py-24">
                     <div className="mx-auto max-w-7xl">
-
                         <div className="mx-auto max-w-2xl text-center">
                             <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#a4517c]">
                                 Community Experiences
@@ -328,6 +349,7 @@ export default function SuccessStoriesPage() {
 
                             <p className="mt-5 leading-7 text-[#78636e]">
                                 Experiences and feedback shared by our community members.
+                                These entries are currently sample content for preview.
                             </p>
                         </div>
 
@@ -347,9 +369,7 @@ export default function SuccessStoriesPage() {
                                         </p>
 
                                         <div className="mt-7 border-t border-[#f0e3e8] pt-5">
-                                            <h3 className="font-bold text-[#542642]">
-                                                {item.name}
-                                            </h3>
+                                            <h3 className="font-bold text-[#542642]">{item.name}</h3>
 
                                             <p className="mt-1 text-sm text-[#78636e]">
                                                 {item.business}
@@ -369,14 +389,12 @@ export default function SuccessStoriesPage() {
                                 </p>
                             </div>
                         )}
-
                     </div>
                 </section>
 
                 {/* FINAL CTA */}
                 <section className="bg-white px-6 py-20 md:py-24">
                     <div className="mx-auto max-w-5xl rounded-[2rem] bg-[#542642] px-7 py-14 text-center text-white shadow-xl md:px-16">
-
                         <p className="text-xs font-bold uppercase tracking-[0.23em] text-[#e8bfd2]">
                             Come Together, Grow Together
                         </p>
@@ -391,15 +409,13 @@ export default function SuccessStoriesPage() {
                         </p>
 
                         <Link
-                            href="/membership"
+                            href="/register"
                             className="mt-8 inline-flex rounded-full bg-white px-8 py-4 font-bold text-[#542642] transition hover:-translate-y-1 hover:bg-[#f5e8ee]"
                         >
                             Join Our Community →
                         </Link>
-
                     </div>
                 </section>
-
             </main>
 
             <Footer />

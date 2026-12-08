@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import EventTicket from "@/components/EventTicket";
+import EventTicket from "@/components/EventTicket.js";
 
 const initialForm = {
     fullName: "",
@@ -91,6 +91,39 @@ export default function EventDetailsPage() {
             loadEvent();
         }
     }, [eventId, loadEvent]);
+
+    // Reopen the registration form after a member returns from login.
+    // The login page sends the member back to this event URL with these
+    // temporary query parameters. Remove them after restoring the form state.
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+
+        const currentUrl = new URL(window.location.href);
+
+        if (currentUrl.searchParams.get("register") !== "1") {
+            return;
+        }
+
+        const waitingList =
+            currentUrl.searchParams.get("waitingList") === "1";
+
+        setForm(initialForm);
+        setFormError("");
+        setRequiresLogin(false);
+        setNotice("");
+        setTicketData(null);
+        setIsWaitingList(waitingList);
+        setShowForm(true);
+
+        currentUrl.searchParams.delete("register");
+        currentUrl.searchParams.delete("waitingList");
+
+        window.history.replaceState(
+            window.history.state,
+            "",
+            `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`
+        );
+    }, [eventId]);
 
     function formatDate(date) {
         if (!date) return "Date to be announced";
@@ -811,6 +844,41 @@ export default function EventDetailsPage() {
                                         {requiresLogin && (
                                             <Link
                                                 href="/login"
+                                                onClick={() => {
+                                                    try {
+                                                        const returnUrl = new URL(
+                                                            window.location.href
+                                                        );
+
+                                                        // Return to this event and reopen the
+                                                        // same registration flow after login.
+                                                        returnUrl.searchParams.set(
+                                                            "register",
+                                                            "1"
+                                                        );
+
+                                                        if (isWaitingList) {
+                                                            returnUrl.searchParams.set(
+                                                                "waitingList",
+                                                                "1"
+                                                            );
+                                                        } else {
+                                                            returnUrl.searchParams.delete(
+                                                                "waitingList"
+                                                            );
+                                                        }
+
+                                                        window.sessionStorage.setItem(
+                                                            "wbcLoginReturnTo",
+                                                            `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`
+                                                        );
+                                                    } catch (storageError) {
+                                                        console.warn(
+                                                            "Could not save the event return path:",
+                                                            storageError
+                                                        );
+                                                    }
+                                                }}
                                                 className="mt-2 inline-block font-semibold underline"
                                             >
                                                 Login to your member account

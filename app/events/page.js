@@ -691,26 +691,26 @@ const eventTypes = [
         image:
             "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900",
     },
+    // {
+    //     number: "05",
+    //     title: "Conferences & Meetups",
+    //     description:
+    //         "Explore expert insights, interactive discussions, member introductions and new business opportunities.",
+    //     tag: "Meetups",
+    //     image:
+    //         "https://images.unsplash.com/photo-1517245386807-bb43f82c33bb?w=900",
+    // },
+    // {
+    //     number: "06",
+    //     title: "Product Showcase",
+    //     description:
+    //         "Present your products and services, introduce your brand and discover opportunities to collaborate.",
+    //     tag: "Showcase",
+    //     image:
+    //         "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900",
+    // },
     {
         number: "05",
-        title: "Conferences & Meetups",
-        description:
-            "Explore expert insights, interactive discussions, member introductions and new business opportunities.",
-        tag: "Meetups",
-        image:
-            "https://images.unsplash.com/photo-1517245386807-bb43f82c33bb?w=900",
-    },
-    {
-        number: "06",
-        title: "Product Showcase",
-        description:
-            "Present your products and services, introduce your brand and discover opportunities to collaborate.",
-        tag: "Showcase",
-        image:
-            "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900",
-    },
-    {
-        number: "07",
         title: "Awards & Recognition",
         description:
             "Celebrate achievements, recognise inspiring work and appreciate the contributions of women entrepreneurs.",
@@ -719,7 +719,7 @@ const eventTypes = [
             "https://images.unsplash.com/photo-1503428593586-e225b39bddfe?w=900",
     },
     {
-        number: "08",
+        number: "06",
         title: "Community Forum",
         description:
             "Share knowledge, exchange ideas and stay connected with a supportive business community.",
@@ -739,6 +739,7 @@ const culturalImages = [
         image: "/images/indian-women/hindu-entrepreneur.jpg",
         alt: "Indian woman entrepreneur in traditional styling",
         label: "Shared Ambitions",
+        objectPosition: "center top",
     },
     {
         image: "/images/indian-women/maharashtrian-entrepreneur.jpg",
@@ -1084,6 +1085,9 @@ export default function EventsPage() {
                                             src={item.image}
                                             alt={item.alt}
                                             loading="lazy"
+                                            style={{
+                                                objectPosition: item.objectPosition || "center",
+                                            }}
                                             className="h-52 w-full object-cover sm:h-64"
                                         />
 
