@@ -13,7 +13,7 @@ const communityImages = [
         src: "/images/indian-women/hindu-entrepreneur.jpg",
         alt: "Indian woman entrepreneur",
         className: "h-72",
-        objectPosition: "center 35%",
+        objectPosition: "center 8%",
     },
     {
         src: "/images/indian-women/maharashtrian-entrepreneur.jpg",
