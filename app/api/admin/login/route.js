@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { createHmac } from "crypto";
 import clientPromise from "@/lib/mongodb";
 import bcrypt from "bcryptjs";
-import { ObjectId } from "mongodb";
 
 export const runtime = "nodejs";
 
@@ -44,47 +43,6 @@ export async function POST(request) {
         );
 
         const admins = db.collection("admins");
-
-        const adminByEmail = await admins.findOne(
-            { email },
-            {
-                projection: {
-                    role: 1,
-                    status: 1,
-                },
-            }
-        );
-
-        let mongoHost = "unavailable";
-
-        try {
-            mongoHost = new URL(process.env.MONGODB_URI).host;
-        } catch { }
-
-        const adminById = await admins.findOne(
-            {
-                _id: new ObjectId("6b014acacc30b915dbe3b92a"),
-            },
-            {
-                projection: {
-                    email: 1,
-                    role: 1,
-                    status: 1,
-                },
-            }
-        );
-
-        console.log("WBC_ADMIN_LOGIN_DIAGNOSTIC", {
-            databaseName: db.databaseName,
-            mongoHost,
-            emailExists: Boolean(adminByEmail),
-            role: adminByEmail?.role ?? null,
-            status: adminByEmail?.status ?? null,
-            idExists: Boolean(adminById),
-            idEmailMatchesLogin: adminById?.email === email,
-            idRole: adminById?.role ?? null,
-            idStatus: adminById?.status ?? null,
-        });
 
         // Find active admin
         const admin = await admins.findOne({
