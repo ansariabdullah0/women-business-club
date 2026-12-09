@@ -13,6 +13,7 @@ const communityImages = [
         src: "/images/indian-women/hindu-entrepreneur.jpg",
         alt: "Indian woman entrepreneur",
         className: "h-72",
+        objectPosition: "center 35%",
     },
     {
         src: "/images/indian-women/maharashtrian-entrepreneur.jpg",
@@ -200,6 +201,11 @@ export default function AboutPage() {
                                             src={image.src}
                                             alt={image.alt}
                                             loading="lazy"
+                                            style={
+                                                image.objectPosition
+                                                    ? { objectPosition: image.objectPosition }
+                                                    : undefined
+                                            }
                                             className={`${image.className} w-full object-cover transition duration-500 hover:scale-105`}
                                         />
                                     </div>
